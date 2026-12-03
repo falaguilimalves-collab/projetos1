@@ -1,0 +1,22 @@
+ 0 Dia dois.
+ 1 O lixo do prédio vale mais do que o Wallace tem na conta.
+ 2 Mas o QI de quatrocentos percebeu uma coisa:
+ 3 o que um vizinho joga fora, outro paga pra ter.
+ 4 Regra número dois:
+ 5 nunca pegue sem perguntar.
+ 6 Wallace mandou mensagem no grupo do prédio:
+ 7 quem for jogar algo fora, me avisa que eu levo.
+ 8 Em uma hora, chegaram uma bicicleta de pneu furado, um ventilador empoeirado e duas cadeiras bambas.
+ 9 Pros vizinhos, aquilo era lixo.
+10 Pro Wallace, era estoque.
+11 Doze reais em cola e câmara de ar.
+12 Em três horas, vendeu tudo:
+13 duzentos e quarenta e cinco reais.
+14 Tirando a cola, sobraram duzentos e trinta e três.
+15 Lixo não existe.
+16 Existe coisa no lugar errado.
+17 Agora são duzentos e noventa e seis reais.
+18 Faltam dois mil, duzentos e quatro.
+19 E oito dias.
+20 Amanhã, Wallace vai cobrar por uma coisa que todo mundo faz de graça:
+21 esperar.
