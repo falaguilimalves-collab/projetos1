@@ -9,4 +9,4 @@ run_lang() { l=$1; N=$(nf $([ $l = en ] && echo timing_en.json || echo timing.js
   ffmpeg -y -v error -f concat -safe 0 -i $d/list.txt -c copy out/tmp/video_$l.mp4
   name="Wallace QI 400 - Dia 3 ($(echo $l | tr a-z A-Z)).mp4"
   ffmpeg -y -v error -i out/tmp/video_$l.mp4 -i out/tmp/mix_$l.wav -map 0:v -map 1:a -c:v copy -af "loudnorm=I=-14:TP=-1.2:LRA=11,loudnorm=I=-14:TP=-1.2:LRA=11,volume=0.7dB" -c:a aac -b:a 192k -ar 48000 -ac 2 -shortest -movflags +faststart "out/$name" && echo "OK $l" >> out/tmp/render_done.txt; }
-run_lang pt & run_lang en & wait
+for l in ${LANGS:-pt en}; do run_lang $l & done; wait
