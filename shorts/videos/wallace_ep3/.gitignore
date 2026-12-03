@@ -1,0 +1,6 @@
+node_modules/
+out/tmp/
+out/stills_*/
+audio/*.wav
+web/three.module.js
+*.mp4
