@@ -47,7 +47,7 @@ chords_b = [[48, 52, 55], [55, 59, 62], [57, 60, 64], [53, 57, 60]]  # C G Am F 
 T = tim['duration'] + 0.5
 k = 0; t = 0.0
 while t < T:
-    bright = t < st(22) - 0.01
+    bright = t < st(21) - 0.01
     ch = (chords_b if bright else chords)[k % 4]
     # pad
     for n in ch:
@@ -69,7 +69,7 @@ while t < T:
             add(M, t + b * beat, c)
     t += bar; k += 1
 # sting no R$ 63 e final
-ts = st(22)
+ts = st(21)
 for n in [60, 64, 67, 72, 76]: add(M, ts, tone(nf(n), 1.6, 'saw', a=0.01, r=0.6) * 0.06 + tone(nf(n + 12), 1.6, 'sine', a=0.01, r=0.8) * 0.05)
 fade = np.ones(N); i0 = int((T - 2.0) * SR); fade[i0:] = np.linspace(1, 0, N - i0); M *= fade
 # abaixa a música no sting pra ele aparecer
@@ -96,31 +96,35 @@ def tick(): n = int(0.03 * SR); return np.diff(noise(n), prepend=0) * env(n, 0.0
 def squeak(d): n = int(d * SR); t = tt(n); return np.sin(2 * np.pi * (1800 + 300 * np.sin(2 * np.pi * 7 * t)) * t) * 0.05 * np.sin(np.pi * t / d) + whoosh(d) * 0.15
 def tap(): n = int(0.04 * SR); return np.diff(noise(n), prepend=0) * env(n, 0.0005, 0.008) * 0.35
 # ---------------- SFX ep2 (22 frases) ----------------
-add(FX, 0.0, whoosh(0.5) * 0.7); add(FX, 0.05, chime() * 0.6)
-add(FX, st(1) + 0.3, thud() * 0.5)
-for j in range(int((en(2) - st(2)) * 2)): add(FX, st(2) + j * 0.5, tick())
-tq = wt(3, ['qi', 'iq'], 0.3); add(FX, tq - 0.12, whoosh(0.3)); add(FX, tq, ding(1760, 1.5)); add(FX, tq + 0.05, chime() * 0.7)
-add(FX, st(4) + 0.1, thud()); add(FX, st(4) + 0.3, clink(2400)); add(FX, st(4) + 0.4, ding(2093, 0.5) * 0.6)
-add(FX, st(5), thud() * 0.6); add(FX, st(5) + 0.05, whoosh(0.5) * 0.5)
-add(FX, st(6) + 0.2, buzz(0.4) * 0.6)
-add(FX, st(7) + 0.1, whoosh(0.4) * 0.6); add(FX, st(7) + (en(7) - st(7)) * 0.55, pop())
-for j in range(int((en(8) - st(8) - 0.3) * 8)): add(FX, st(8) + 0.3 + j / 8 + rng.random() * 0.03, tap())
-add(FX, st(9) + 0.1, whoosh(0.3) * 0.5); add(FX, st(9) + 0.3, pop())
-add(FX, st(10) + 0.1, clink(2400)); add(FX, st(10) + 0.2, ding(2093, 0.6) * 0.6)
-D11 = en(11) - st(11)
-for j in range(3): add(FX, st(11) + D11 * 0.2 + j * D11 * 0.22, ring(0.25) * 0.5)
-for i in (12, 13, 14):
-    add(FX, st(i) + 0.05, whoosh(0.4) * 0.5); add(FX, en(i) - 0.6, ding(1568, 0.6) * 0.7); add(FX, en(i) - 0.55, clink(2200) * 0.6)
-D15 = en(15) - st(15)
-for j in range(3): add(FX, st(15) + 0.1 + j * D15 * 0.25, pop())
+add(FX, 0.0, whoosh(0.4) * 0.8); add(FX, 0.02, thud()); add(FX, 0.05, buzz(0.35) * 0.7)
+add(FX, st(1), whoosh(0.4) * 0.6); add(FX, st(1) + 0.05, ding(2093, 0.8)); add(FX, st(1) + 0.1, chime() * 0.7)
+for j in range(30): add(FX, st(1) + 0.1 + rng.random() * (en(1) - st(1)), clink(1800 + rng.random() * 1500) * 0.5)
+add(FX, st(2), whoosh(0.5) * 0.6); add(FX, st(2) + 0.05, chime() * 0.6)
+add(FX, st(3) + 0.3, pop() * 0.6)
+add(FX, st(4) + 0.1, whoosh(0.3) * 0.5); add(FX, st(4) + 0.2, pop())
+add(FX, st(5) + 0.15, ding(1760, 0.8)); add(FX, st(5) + 0.2, clink(2400))
+tq = st(6) + wt(6, ['qi', 'iq'], 0.3) - st(6); add(FX, tq - 0.12, whoosh(0.3)); add(FX, tq, ding(1760, 1.5)); add(FX, tq + 0.05, chime() * 0.7)
+add(FX, st(7) + 0.1, thud()); add(FX, st(7) + 0.3, clink(2400)); add(FX, st(7) + 0.4, ding(2093, 0.5) * 0.6)
+for j in range(int((en(8) - st(8)) * 0.6 * 8)): add(FX, st(8) + 0.2 + j / 8 + rng.random() * 0.03, tap())
+add(FX, st(8) + (en(8) - st(8)) * 0.6, ding(1568, 0.6))
+add(FX, st(9), whoosh(0.4) * 0.6); add(FX, st(9) + 0.1, chime() * 0.8)
+add(FX, st(10), thud() * 0.6); add(FX, st(10) + 0.05, whoosh(0.5) * 0.5)
+add(FX, st(11) + 0.2, pop())
+for j in range(int((en(12) - st(12) - 0.3) * 8)): add(FX, st(12) + 0.3 + j / 8 + rng.random() * 0.03, tap())
+add(FX, st(13) + 0.1, pop()); add(FX, st(13) + 0.2, clink(2400)); add(FX, st(13) + 0.3, ding(2093, 0.6) * 0.6)
+D14 = en(14) - st(14)
+for j in range(5): add(FX, st(14) + 0.05 + j * D14 * 0.17, ring(0.2) * 0.4)
+for w in (['cortava', 'cut'], ['legendava', 'captioned'], ['música', 'musica', 'music']): add(FX, wt(15, w, 0.5), pop())
 for j in range(40): add(FX, st(16) + 0.1 + rng.random() * (en(16) - st(16)), clink(1800 + rng.random() * 1500) * 0.5)
-add(FX, st(17) + 0.2, thud() * 0.7)
-add(FX, st(18) + 0.1, whoosh(0.5) * 0.6); add(FX, st(18) + (en(18) - st(18)) * 0.5, ding(2093, 1.0))
-D19 = en(19) - st(19); add(FX, st(19) + D19 * 0.5, ding(2093, 1.2)); add(FX, st(19) + D19 * 0.5, ding(2637, 1.2) * 0.6)
+add(FX, st(16), ding(2093, 0.8))
+add(FX, st(17) + 0.1, thud()); add(FX, st(17) + 0.3, whoosh(0.6, False) * 0.5)
+D18 = en(18) - st(18); add(FX, st(18) + D18 * 0.6, ding(2093, 1.2)); add(FX, st(18) + D18 * 0.6, ding(2637, 1.2) * 0.6)
+add(FX, st(19) + 0.1, chime() * 0.8)
 add(FX, st(20) + 0.2, thud())
-for j in range(int((en(21) - st(21)) * 2) + 1): add(FX, st(21) + j * 0.5, tick())
-add(FX, st(22) + 0.1, whoosh(0.6) * 0.5); add(FX, st(23), pop())
-for n in [57, 60, 64]: add(FX, en(23) - 1.2, tone(nf(n), 1.6, 'saw', a=0.02, r=0.8) * 0.06)
+for j in range(int((en(20) - st(20)) * 2) + 1): add(FX, st(20) + j * 0.5, tick())
+add(FX, st(21) + 0.1, whoosh(0.6) * 0.5)
+for j in range(5): add(FX, st(22) + j * 0.12 + 0.3, thud() * 0.5)
+for n in [57, 60, 64]: add(FX, en(22) - 1.2, tone(nf(n), 1.6, 'saw', a=0.02, r=0.8) * 0.06)
 # ---------------- mixagem: música e SFX a 50% do nível da voz ----------------
 def rms(x):
     x = x[np.abs(x) > 1e-4]; return np.sqrt(np.mean(x ** 2)) if len(x) else 1

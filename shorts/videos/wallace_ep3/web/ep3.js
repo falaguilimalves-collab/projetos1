@@ -15,16 +15,18 @@ const PH = TIM.phrases;
 
 // ---------------- textos ----------------
 const T = {
-  pt: { day: "DIA", cur: "R$ ", money: (v) => "R$ " + v.toLocaleString("pt-BR"), goal: "R$ 2.500", poster: "BRASIL", rule: "REGRA Nº 3", rule2: "NINGUÉM\nFURA FILA",
-    group: "Grupo do Prédio", members: "48 vizinhos", msg: "Eu espero na fila por você. R$ 60!", replies: ["Topo! Sábado do tênis", "Preciso no cartório", "Me salva no show!"], typing: "digitando...",
-    trash: "", sold: "", market: "", items: [], price: (v) => "R$ " + v + ",00", glue: "", time: "TEMPO", service: "ESPERAR = SERVIÇO", spot: "LUGAR GUARDADO",
-    sneaker: "LANÇAMENTO", sneakerSub: "TÊNIS", office: "CARTÓRIO", officeSub: "SENHA 347", box: "BILHETERIA", boxSub: "SHOW HOJE", clocks: ["07:00", "14:00", "20:00"],
-    amount: "R$ 180,00", lines3: "3 FILAS", sellStuff: "VENDER COISA", sellWait: "VENDER ESPERA", left: "FALTAM", left2: "R$ 2.024", days: "7 DIAS", tomorrow: "AMANHÃ", dogs: "CACHORROS" },
-  en: { day: "DAY", cur: "$", money: (v) => "$" + v.toLocaleString("en-US"), goal: "$2,500", poster: "USA", rule: "RULE #3", rule2: "NO CUTTING\nIN LINE",
-    group: "Building Group Chat", members: "48 neighbors", msg: "I'll wait in line for you. $60!", replies: ["Deal! Sneaker drop Saturday", "I need the DMV", "Save me at the concert!"], typing: "typing...",
-    trash: "", sold: "", market: "", items: [], price: (v) => "$" + v + ".00", glue: "", time: "TIME", service: "WAITING = SERVICE", spot: "SAVED SPOT",
-    sneaker: "SNEAKER DROP", sneakerSub: "TODAY", office: "DMV", officeSub: "NOW SERVING 347", box: "BOX OFFICE", boxSub: "LIVE TONIGHT", clocks: ["7:00 AM", "2:00 PM", "8:00 PM"],
-    amount: "$180.00", lines3: "3 LINES", sellStuff: "SELL STUFF", sellWait: "SELL WAITING", left: "TO GO", left2: "$2,024", days: "7 DAYS", tomorrow: "TOMORROW", dogs: "DOGS" },
+  pt: { day: "DIA", cur: "R$ ", money: (v) => "R$ " + v.toLocaleString("pt-BR"), goal: "R$ 2.500", poster: "BRASIL", rule: "REGRA Nº 3", rule2: "PAGA PELO\nVÍDEO PRONTO",
+    hook1: "NÃO SABE EDITAR", hook2: "+R$ 180", dayBig: "DIA 3", dogPrice: "R$ 10", feedUser: "@editor.com.ia", feedCap: ["Ganhei R$ 3 mil", "editando com IA"], likes: ["98 mil", "2.341", "Salvar"],
+    service: "EDITAR = DINHEIRO", payTitle: "Assinatura", plan: "Plano Pro", planPrice: "R$ 120 / mês", pay: "Assinar", paid: "Pago ✓",
+    ai: "Claude", ask: "Edita esse vídeo pra mim?", answer: "Claro! Manda o vídeo bruto.", typing: "digitando...",
+    story: "Edito seu vídeo", storyPrice: "R$ 60", dms: "Mensagens", dmNames: ["Bia", "Rafa", "Lu", "Téo", "Duda"], dmMsgs: ["Quero! 🙋", "Fecha comigo", "Topo!", "Tenho 2 vídeos", "Bora!"],
+    done: "Pronto! Seu vídeo:", checks: ["Cortes", "Legendas", "Música"], amount: "R$ 300,00", minusAi: "−R$ 120", left: "FALTAM", left2: "R$ 2.024", days: "7 DIAS", tomorrow: "AMANHÃ", drop: "DROPSHIPPING", shop: "Loja do Wallace", buy: "Comprar" },
+  en: { day: "DAY", cur: "$", money: (v) => "$" + v.toLocaleString("en-US"), goal: "$2,500", poster: "USA", rule: "RULE #3", rule2: "PAY FOR THE\nFINISHED VIDEO",
+    hook1: "CAN'T EDIT", hook2: "+$180", dayBig: "DAY 3", dogPrice: "$10", feedUser: "@ai.editor", feedCap: ["Made $3K this month", "editing with AI"], likes: ["98K", "2,341", "Save"],
+    service: "EDITING = MONEY", payTitle: "Subscription", plan: "Pro plan", planPrice: "$20 / month", pay: "Subscribe", paid: "Paid ✓",
+    ai: "Claude", ask: "Can you edit this video for me?", answer: "Sure! Send me the raw footage.", typing: "typing...",
+    story: "I'll edit your video", storyPrice: "$40", dms: "Messages", dmNames: ["Ashley", "Jake", "Mia", "Tyler", "Emma"], dmMsgs: ["I'm in! 🙋", "Book me", "Deal!", "I've got 2 videos", "Let's go!"],
+    done: "Done! Here's your video:", checks: ["Cuts", "Captions", "Music"], amount: "$200.00", minusAi: "−$20", left: "TO GO", left2: "$2,024", days: "7 DAYS", tomorrow: "TOMORROW", drop: "DROPSHIPPING", shop: "Wallace's Store", buy: "Buy now" },
 }[LANG];
 
 // ---------------- util ----------------
@@ -410,96 +412,141 @@ const phoneScene = (shake = 0, px = 0, py = -0.005, dist = 0.27) => {
   phone.position.set(px + shake * (R() - 0.5) * 0.004, py + shake * (R() - 0.5) * 0.004, -dist); phone.rotation.set(-0.05, 0.08, 0.02 + shake * (R() - 0.5) * 0.05);
 };
 const SC = [];
-// 0 — gancho: madrugada, fila enorme, Wallace na frente com cadeira e QI
-SC[0] = (lt, D, t) => { extDay(0.35); const k = eo(lt / D); lineUp(7, 0.75, 2.2, { expr: "sad" });
-  cam(lerp(1.9, 0.9, k), lerp(2.2, 1.4, k), lerp(9.5, 6.0, k), lerp(1.5, 0.6, k), 1.0, 2.0, 42); walChair(t, 0.05, 2.05);
-  OV.sparkle = lt; look.flash = lt < 0.15 ? 0.5 * (1 - lt / 0.15) : 0; };
-// 1 — gente cansada na fila
-SC[1] = (lt, D) => { extDay(0.6); lineUp(7, 0.75, 2.2, { expr: "sad" }); cam(lerp(3.6, 1.6, lt / D), 1.3, 5.6, lerp(3.4, 1.4, lt / D), 1.0, 2.2, 40); };
-// 2 — Wallace tem tempo de sobra (relógio gigante)
-SC[2] = (lt, D) => { stageBase("#6fb3c9"); cam(0, 1.3, 4.6 - 0.3 * lt / D, 0, 1.15, 0, 42);
-  card("clock", "c" + Math.round(lt * 15), (g) => drawClock(g, lt * 3), { cw: 600, ch: 600, su: 0.0024, anchor: "center", x: 0, y: 1.9, z: -1.0, ry: 0, sx: eob(sm(0, 0.4, lt)) + 0.001, shadow: false });
-  walRoom("w2", "r" + blink(lt), { expr: "smile_closed", iq: 1, t: Math.round(lt * 15) / 15, blink: blink(lt) }, { x: 0, y: 0, z: 0.4, su: 0.0013 });
-  OV.big = { s: eob(sm(0.3, 0.7, lt)), text: T.time, y: 0.74, col: "#fff3b0" }; };
-// 3 — QI de 400 fez a conta
-SC[3] = (lt, D) => { extDay(0.6); const tq = wt(3, ["qi", "iq"], 0.3), f = lt - tq; cam(0.05, 1.45, 2.4 - 0.25 * lt / D, 0.05, 1.35, 1.3, 40);
+// ---- telas do celular ----
+const bubble = (g, s, x, y, maxW, bg, fg, right = false) => { font(g, 40, 600); const ls = wrap(g, s, maxW - 60); const bw = Math.min(maxW, Math.max(...ls.map((l) => g.measureText(l).width)) + 60), bh = 34 + ls.length * 52;
+  const bx = right ? 720 - 30 - bw : x; g.fillStyle = bg; rr(g, bx, y, bw, bh, 28); g.fill(); ls.forEach((l, k) => txt(g, l, bx + 30, y + 44 + k * 52, 40, fg, null, 0, "left", 600)); return y + bh + 26; };
+const feedScreen = (cap) => screenUI("feed" + cap, (g, w, h) => {
+  const gr = g.createLinearGradient(0, 60, 0, h); gr.addColorStop(0, "#1d2b4a"); gr.addColorStop(1, "#0d0f18"); g.fillStyle = gr; g.fillRect(0, 60, w, h);
+  OL(g, 10); g.fillStyle = "#cfd6e4"; rr(g, 120, 470, 480, 300, 20); g.fill(); g.stroke(); g.fillStyle = "#2a3550"; rr(g, 145, 495, 430, 250, 10); g.fill();
+  const cols = ["#ff6b5b", "#f2c14e", "#7cf0a0", "#6fb3ff"]; for (let i = 0; i < 4; i++) { g.fillStyle = cols[i]; rr(g, 165 + i * 100, 640, 90, 40, 8); g.fill(); }
+  g.fillStyle = "#fff"; g.beginPath(); g.moveTo(330, 540); g.lineTo(330, 610); g.lineTo(390, 575); g.fill();
+  g.fillStyle = "#8a93a6"; rr(g, 80, 770, 560, 24, 12); g.fill();
+  for (let i = 0; i < 6; i++) { const x = 120 + i * 95, y = 380 - (i % 2) * 40; g.fillStyle = GOLD; g.beginPath(); g.arc(x, y, 30, 0, 7); g.fill(); g.lineWidth = 6; g.strokeStyle = INK; g.stroke(); txt(g, "$", x, y + 2, 34, INK, null); }
+  [["♥", 900], ["💬", 1040], ["➦", 1180]].forEach(([s, y], k) => { txt(g, s, w - 120, y, 64, "#fff", null); txt(g, T.likes[k], w - 120, y + 60, 26, "#fff", null, 0, "center", 700); });
+  txt(g, T.feedUser, 90, 1190, 38, "#fff", null, 0, "left", 800);
+  if (cap > 0) T.feedCap.forEach((l, k) => { txt(g, l, 90, 1260 + k * 62, fitG(g, l, 46, 480), "#fff", INK, 0.12, "left", 900); });
+  g.fillStyle = "#fff"; rr(g, 0, h - 8, w * 0.62, 8, 4); g.fill();
+});
+const payScreen = (paid) => screenUI("pay" + paid, (g, w) => { appBar(g, w, T.payTitle, "#3d3d3a");
+  OL(g, 6); g.fillStyle = "#fff"; rr(g, 60, 300, w - 120, 520, 36); g.fill(); g.stroke();
+  txt(g, T.ai, w / 2, 400, 64, INK, null); txt(g, T.plan, w / 2, 490, 44, "#555", null, 0, "center", 700); txt(g, T.planPrice, w / 2, 600, fitG(g, T.planPrice, 72, w - 180), INK, null);
+  g.fillStyle = paid ? "#2f9e5b" : "#cc6b4a"; rr(g, 120, 680, w - 240, 100, 50); g.fill(); txt(g, paid ? T.paid : T.pay, w / 2, 731, 46, "#fff", null);
+});
+const fitG = (g, s, size, maxW) => { font(g, size); return Math.min(size, size * maxW / g.measureText(s).width); };
+const claudeScreen = (st, nChk = 0) => screenUI(`cl${st}${nChk}`, (g, w) => { appBar(g, w, T.ai, "#3d3d3a"); g.fillStyle = "#f5f1ea"; g.fillRect(0, 210, w, 1300);
+  let y = 270; y = bubble(g, T.ask, 0, y, 520, "#e3ddd2", "#222", true);
+  if (st === 1) txt(g, T.typing, 60, y + 30, 36, "#888", null, 0, "left", 600);
+  if (st >= 2) y = bubble(g, st >= 3 ? T.done : T.answer, 40, y, 560, "#fff", "#222");
+  if (st >= 3) { OL(g, 8); g.fillStyle = "#2a3550"; rr(g, 80, y, 300, 400, 20); g.fill(); g.stroke(); g.fillStyle = "#fff"; g.beginPath(); g.moveTo(205, y + 160); g.lineTo(205, y + 240); g.lineTo(270, y + 200); g.fill();
+    g.fillStyle = "#fff"; rr(g, 100, y + 330, 260, 40, 12); g.fill(); txt(g, "♪", 350, y + 50, 50, "#f2c14e", null);
+    T.checks.forEach((c, k) => { if (k < nChk) { txt(g, "✓ " + c, 90, y + 470 + k * 80, 50, "#2f9e5b", null, 0, "left", 900); } }); }
+  g.fillStyle = "#fff"; rr(g, 30, 1330, w - 60, 110, 55); g.fill(); });
+const storyScreen = (typed, stk) => screenUI(`st${typed.toFixed(2)}${stk.toFixed(2)}`, (g, w, h) => {
+  const gr = g.createLinearGradient(0, 60, w, h); gr.addColorStop(0, "#7b3fe4"); gr.addColorStop(1, "#ff7a45"); g.fillStyle = gr; g.fillRect(0, 60, w, h);
+  g.fillStyle = "rgba(255,255,255,0.5)"; rr(g, 20, 80, w - 40, 8, 4); g.fill(); g.fillStyle = "#fff"; g.beginPath(); g.arc(70, 150, 36, 0, 7); g.fill(); txt(g, "wallace.qi400", 120, 150, 32, "#fff", null, 0, "left", 800);
+  const s = T.story.slice(0, Math.ceil(T.story.length * typed)); font(g, 76); wrap(g, s, w - 120).forEach((l, k) => txt(g, l + (typed < 1 && k === wrap(g, s, w - 120).length - 1 ? "|" : ""), w / 2, 560 + k * 92, 76, "#fff", INK, 0.1));
+  if (stk > 0.01) { g.save(); g.translate(w / 2, 860); g.rotate(-0.08); g.scale(stk, stk); OL(g, 10); g.fillStyle = "#fff3c4"; rr(g, -200, -90, 400, 180, 30); g.fill(); g.stroke(); txt(g, T.storyPrice, 0, 5, fitG(g, T.storyPrice, 110, 340), "#2f7d5b", null); g.restore(); }
+});
+const dmScreen = (n) => screenUI("dm" + n, (g, w) => { appBar(g, w, T.dms, "#11141a"); g.fillStyle = "#fff"; g.fillRect(0, 210, w, 1300);
+  for (let i = 0; i < n; i++) { const y = 260 + i * 170; g.fillStyle = PEOPLE[i % 3].jacket; g.beginPath(); g.arc(90, y + 60, 52, 0, 7); g.fill(); g.fillStyle = "#ff3b5c"; g.beginPath(); g.arc(w - 70, y + 60, 16, 0, 7); g.fill();
+    txt(g, T.dmNames[i], 170, y + 35, 40, "#111", null, 0, "left", 800); txt(g, T.dmMsgs[i], 170, y + 90, 36, "#444", null, 0, "left", 600); } });
+const shopScreen = () => screenUI("shop", (g, w) => { appBar(g, w, T.shop, "#2f62b4"); g.fillStyle = "#fff"; g.fillRect(0, 210, w, 1300);
+  for (let i = 0; i < 4; i++) { const x = 40 + (i % 2) * 330, y = 260 + Math.floor(i / 2) * 520; OL(g, 6); g.fillStyle = "#f3efe6"; rr(g, x, y, 310, 480, 24); g.fill(); g.stroke();
+    g.fillStyle = "#c9a06a"; rr(g, x + 55, y + 60, 200, 200, 14); g.fill(); g.stroke(); txt(g, "?", x + 155, y + 165, 120, INK, null);
+    g.fillStyle = "#2f9e5b"; rr(g, x + 30, y + 360, 250, 80, 40); g.fill(); txt(g, T.buy, x + 155, y + 401, fitG(g, T.buy, 36, 220), "#fff", null); } });
+// ---- objetos de palco ----
+const drawTimeline = (g, t = 0) => { OL(g, 12); g.fillStyle = "#2a3550"; rr(g, 20, 20, 960, 360, 30); g.fill(); g.stroke();
+  const cols = ["#ff6b5b", "#f2c14e", "#7cf0a0", "#6fb3ff", "#c58cff"]; for (let r = 0; r < 3; r++) for (let i = 0; i < 4; i++) { g.fillStyle = cols[(r + i) % 5]; rr(g, 60 + i * 225, 70 + r * 100, 200, 70, 14); g.fill(); }
+  const x = 60 + ((t * 0.4) % 1) * 880; g.fillStyle = "#fff"; g.fillRect(x, 40, 8, 320); };
+const drawBox = (g) => { OL(g, 12); g.fillStyle = "#c9a06a"; rr(g, 60, 140, 480, 400, 20); g.fill(); g.stroke(); g.fillStyle = "#b08453"; g.fillRect(260, 140, 80, 400); g.strokeRect(260, 140, 80, 400); txt(g, "?", 300, 360, 220, "#fff", INK, 0.08); };
+const DOGS = ["#c98f3c", "#f4f1ea", "#5a3b2a"];
+const dogs = (lt, n, x0 = 0.5) => DOGS.slice(0, n).forEach((c, i) => card("dog" + i, "d" + i + Math.round(((lt * 1.8 + i * 0.3) % 1) * 8), drawDog(c, Math.round(((lt * 1.8 + i * 0.3) % 1) * 8) / 8), { cw: 600, ch: 600, su: 0.0009, x: x0 + i * 0.5, y: 0.15, z: 2.3 + (i % 2) * 0.15 }));
+const rain = (lt, amt) => { show("stage"); cycMat.color.set("#f2a93b"); stL.hemi.intensity = 1.25; sets.tower.visible = sets.small.visible = sets.bank.visible = false;
+  cam(0, 1.5, 5.2 - 0.3 * lt, 0, 1.4, 0, 42); look.bloom = 0.7;
+  sets.rain.forEach((c) => { const [a, b, cc, d] = c.userData.r; const f = lt - a * 0.8; c.visible = f > 0; if (!c.visible) return;
+    const y = 4.5 - 4.9 * f * f; const yy = Math.max(0.03 + d * 0.15, y); c.position.set((b - 0.5) * 2.4, yy, (cc - 0.5) * 2.5 - 0.5); c.rotation.set(f * (3 + 5 * d), 0, f * 4 * b); if (y < yy) c.rotation.set(0.05, d * 6, 0.05); });
+  card("amt" + amt, "a", (g) => { font(g, 112); txt(g, amt, 300, 100, 112 * Math.min(1, 560 / g.measureText(amt).width), "#fff7d6", INK, 0.14); }, { cw: 600, ch: 200, k: 2.2, su: 0.0026, anchor: "center", x: 0, y: 1.75 + 0.05 * Math.sin(lt * 3), z: 0.3, sx: eob(sm(0, 0.3, lt)) + 0.001, shadow: true });
+  look.flash = lt < 0.15 ? 0.6 * (1 - lt / 0.15) : 0; };
+const ph = (sh = 0) => { phoneScene(sh, 0, -0.005, 0.26); roomDay(1); look.cardTint = [1, 1, 1]; };
+const wR = (id, lt, o, pos) => walRoom(id, (o.k || "r") + blink(lt), { expr: "sly", iq: 1, t: Math.round(lt * 15) / 15, blink: blink(lt), ...o }, { x: 0, y: 0, z: 0.4, su: 0.0013, ...pos });
+
+// 0 — GANCHO: não sabe editar
+SC[0] = (lt, D) => { stageBase("#d8342c"); cam(0, 1.2, 3.0 - 0.4 * lt / D, 0, 1.05, 0, 40); look.flash = lt < 0.18 ? 0.9 * (1 - lt / 0.18) : 0;
+  card("tl0", "t" + Math.round(lt * 10), (g) => drawTimeline(g, lt * 2), { cw: 1000, ch: 400, su: 0.0013, anchor: "center", x: 0, y: 0.95, z: -0.6, ry: 0, rz: 0.15 * Math.sin(lt * 9), shadow: false });
+  wR("w0", lt, { expr: "nervous", k: "h" }, { x: 0, z: 0.6, su: 0.0014 });
+  OV.big = { s: eob(sm(0.0, 0.25, lt)), text: T.hook1, y: 0.24, col: "#fff" }; };
+// 1 — GANCHO: e ganhou 180
+SC[1] = (lt, D) => { rain(lt, T.hook2); wR("w1", lt, { expr: "grin", k: "g" }, { x: 0.55, z: 0.8, su: 0.0011 }); OV.sparkle = lt; };
+// 2 — Dia três
+SC[2] = (lt, D) => { show("room"); roomDay(1); look.rays = 0.3; look.sun = [sets.sun.position.x, sets.sun.position.y, sets.sun.position.z];
+  cam(0.4, 1.25, 2.5 - 0.3 * lt / D, 0.4, 1.05, 0, 40); wR("w2", lt, { expr: "smile", k: "d" }, { x: 0.4, z: 0.2, su: 0.0016 });
+  OV.big = { s: eob(sm(0, 0.3, lt)), text: T.dayBig, y: 0.33, col: "#fff3b0" }; };
+// 3 — ia passear com cachorro por 10
+SC[3] = (lt, D, t) => { extDay(0.8); cam(0.85, 1.4, 5.4, 0.85, 0.9, 2.0, 42); look.sat = 0.6; walExt("w3", t, { expr: "neutral", facing: 1, look: 1 }, { x: 0.5, z: 2.1 });
+  dogs(lt, 3, 0.95); OV.labels = [{ p: [1.2, 1.15, 2.3], s: T.dogPrice, c: "#c9ccd2", a: sm(0.2, 0.5, lt) }]; };
+// 4,5 — viu um vídeo no TikTok
+SC[4] = (lt, D) => { ph(); feedScreen(0); };
+SC[5] = (lt, D) => { ph(); feedScreen(lt > 0.2 ? 1 : 0); look.flash = lt < 0.2 ? 0.15 : 0; };
+// 6 — QI de 400
+SC[6] = (lt, D) => { extDay(0.8); const tq = wt(6, ["qi", "iq"], 0.3), f = lt - tq; cam(0.05, 1.45, 2.4 - 0.25 * lt / D, 0.05, 1.35, 1.3, 40);
   look.flash = f > 0 && f < 0.35 ? 0.8 * (1 - f / 0.35) ** 2 : 0;
-  walExt("w3", lt, { expr: f < 0.6 ? "wow" : "sly", iq: sm(tq - 0.2, tq + 0.4, lt) * 0.5 + 0.5 }, { x: 0.05, z: 1.3 }); };
-// 4 — esperar é um serviço
-SC[4] = (lt, D) => { stageBase("#f2b33d"); cam(0, 1.2, 4.2, 0, 1.0, 0, 42); look.bloom = 0.7; OV.sparkle = lt;
-  card("clock4", "c" + Math.round(lt * 15), (g) => drawClock(g, lt * 3), { cw: 600, ch: 600, su: 0.0013, anchor: "center", x: -0.45, y: 0.95, z: 0, ry: 0 });
-  token("tk4", T.cur.trim(), 0.45, 0.95, 0, sm(0.3, 0.7, lt)); OV.big = { s: eob(sm(0.2, 0.55, lt)), text: T.service, y: 0.3, col: "#fff" }; };
-// 5,6 — regra nº 3
-SC[5] = (lt, D) => { show("room"); roomDay(1); look.rays = 0.3; look.sun = [sets.sun.position.x, sets.sun.position.y, sets.sun.position.z]; const up = sm(0.1, 0.45, lt);
+  walExt("w6", lt, { expr: f < 0.6 ? "wow" : "sly", iq: sm(tq - 0.2, tq + 0.4, lt) * 0.5 + 0.5 }, { x: 0.05, z: 1.3 }); };
+// 7 — quem edita, ganha
+SC[7] = (lt, D) => { stageBase("#f2b33d"); cam(0, 1.2, 4.2, 0, 1.0, 0, 42); look.bloom = 0.7; OV.sparkle = lt;
+  card("tl7", "t" + Math.round(lt * 10), (g) => drawTimeline(g, lt * 2), { cw: 1000, ch: 400, su: 0.0011, anchor: "center", x: -0.1, y: 1.0, z: 0, ry: 0 });
+  token("tk7", T.cur.trim(), 0.62, 1.35, 0.1, sm(0.3, 0.7, lt)); OV.big = { s: eob(sm(0.2, 0.55, lt)), text: T.service, y: 0.3, col: "#fff" }; };
+// 8,9 — pagou a IA: Claude
+SC[8] = (lt, D) => { ph(); payScreen(lt > D * 0.6 ? 1 : 0); if (Math.abs(lt - D * 0.6) < 0.12) look.flash = 0.2; };
+SC[9] = (lt, D) => { ph(); claudeScreen(lt < D * 0.3 ? 0 : lt < D * 0.6 ? 1 : 2); };
+// 10,11 — regra nº 3
+SC[10] = (lt, D) => { show("room"); roomDay(1); look.rays = 0.3; look.sun = [sets.sun.position.x, sets.sun.position.y, sets.sun.position.z]; const up = sm(0.1, 0.45, lt);
   cam(0.4, 1.25, 2.6 - 0.35 * eo(lt / D), 0.4, 1.05, 0, 40);
   walRoom("walRule", "r", { expr: "sly", iq: 1, t: Math.round(lt * 15) / 15, armR: [lerp(0.15, 0.3, up), lerp(0.4, -0.3, up), lerp(0.1, 0.12, up), lerp(0.95, -0.8, up), 0] }, { x: 0.4, y: 0, z: 0.2 });
   OV.rule = { s: eob(sm(0.15, 0.6, lt)), t: lt }; };
-SC[6] = (lt, D) => { show("room"); roomDay(1); look.rays = 0.3; look.sun = [sets.sun.position.x, sets.sun.position.y, sets.sun.position.z];
+SC[11] = (lt, D) => { show("room"); roomDay(1); look.rays = 0.3; look.sun = [sets.sun.position.x, sets.sun.position.y, sets.sun.position.z];
   cam(0.4, 1.35, 1.7 - 0.2 * lt / D, 0.4, 1.3, 0, 40);
   walRoom("walRule", "r", { expr: "stern", iq: 1, t: Math.round(lt * 15) / 15, armR: [0.3, -0.3, 0.12, -0.8, 0], blink: blink(lt, 1) }, { x: 0.4, y: 0, z: 0.2 });
   OV.rule = { s: 1, t: lt + 3, sub: eob(sm(0.2, 0.6, lt)) }; };
-// 7 — o cliente assume o lugar guardado
-SC[7] = (lt, D) => { extDay(1); cam(0.35, 1.4, 6.6, 0.35, 1.0, 2.0, 42); lineUp(5, 0.85, 2.2); const f = sm(D * 0.25, D * 0.7, lt), ph = Math.round(((lt * 1.6) % 1) * 12) / 12;
-  side("cli", PEOPLE[2], lerp(-0.9, 0.2, f), 2.15, f < 1 ? ph : 0, 1, { mode: f < 1 ? "march" : "stand", expr: f > 0.9 ? "smile" : "neutral", key: f > 0.9 ? "s" : "" });
-  walExt("w7", lt, { expr: "grin", facing: -1, look: -1 }, { x: lerp(0.2, -0.35, f), z: lerp(2.1, 2.7, f), su: 0.0015 });
-  OV.labels = [{ p: [0.2, 1.55, 2.15], s: T.spot, c: "#7cf0a0", a: sm(0, 0.3, lt) }]; };
-// 8,9 — grupo do prédio
-SC[8] = (lt, D) => { phoneScene(0, 0, -0.005, 0.27 - 0.01 * lt); roomDay(1); look.cardTint = [1, 1, 1]; chatScreen(Math.round(sm(0.3, D, lt) * 30) / 30, 0, 0); };
-SC[9] = (lt, D) => { phoneScene(0, 0, -0.005, 0.26 - 0.008 * lt); roomDay(1); look.cardTint = [1, 1, 1]; chatScreen(1, 1, 0); if (lt < 0.25) look.flash = 0.12; };
-// 10 — sessenta (etiqueta)
-SC[10] = (lt, D) => { stageBase("#3f9b8a"); cam(0, 1.2, 3.6, 0, 1.1, 0, 40); OV.sparkle = lt;
-  card("tag10", "t", tagDraw(T.cur + "60"), { cw: 600, ch: 300, su: 0.0022, anchor: "center", x: 0, y: 1.25, z: 0, rz: 0.08 * Math.sin(lt * 3), sx: eob(sm(0, 0.35, lt)) + 0.001, shadow: false }); };
-// 11 — três vizinhos toparam
-SC[11] = (lt, D) => { phoneScene(0, 0, -0.005, 0.26); roomDay(1); look.cardTint = [1, 1, 1]; chatScreen(1, 1, Math.min(3, 1 + Math.floor(lt / (D * 0.3)))); };
-// 12,13,14 — três filas (manhã, tarde, noite)
-const shift = (lt, D, k, i, sg) => { extDay(k); cam(0.65, 1.6, 7.0 - 0.4 * lt / D, 0.65, 1.3, 1.8, 42); lineUp(6, 0.75, 2.2); sg(); walChair(lt, 0.05, 2.05, { expr: i === 1 ? "smile_closed" : "sly" });
-  OV.clock = T.clocks[i]; const f = sm(D * 0.55, D * 0.75, lt); if (f > 0) token("tk" + i, "+" + T.cur.trim() + "60", 0.75, 1.9 + 0.3 * f, 2.1, f); };
-SC[12] = (lt, D) => shift(lt, D, 1, 0, () => sign("s12", T.sneaker, T.sneakerSub, "#d8342c", 0.65, 2.35, 0.9));
-SC[13] = (lt, D) => shift(lt, D, 0.85, 1, () => sign("s13", T.office, T.officeSub, "#2f62b4", 0.65, 2.35, 0.9));
-SC[14] = (lt, D) => shift(lt, D, 0, 2, () => sign("s14", T.box, T.boxSub, "#7a3fb5", 0.65, 2.35, 0.9));
-// 15 — três filas
-SC[15] = (lt, D) => { stageBase("#e9e1cf"); cam(0, 1.2, 4.2, 0, 1.0, 0, 42);
-  for (let i = 0; i < 3; i++) token("t15" + i, "+" + T.cur.trim() + "60", -0.6 + i * 0.6, 1.0, 0, sm(0.1 + i * 0.25, 0.4 + i * 0.25, lt));
-  OV.big = { s: eob(sm(0.1, 0.4, lt)), text: T.lines3, y: 0.3, col: "#fff" }; };
-// 16 — chuva de moedas 180
-SC[16] = (lt, D) => { show("stage"); cycMat.color.set("#f2a93b"); stL.hemi.intensity = 1.25; sets.tower.visible = sets.small.visible = sets.bank.visible = false;
-  cam(0, 1.5, 5.2 - 0.3 * lt / D, 0, 1.4, 0, 42); look.bloom = 0.7;
-  sets.rain.forEach((c) => { const [a, b, cc, d] = c.userData.r; const f = lt - a * 0.8; c.visible = f > 0; if (!c.visible) return;
-    const y = 4.5 - 4.9 * f * f; const yy = Math.max(0.03 + d * 0.15, y); c.position.set((b - 0.5) * 2.4, yy, (cc - 0.5) * 2.5 - 0.5); c.rotation.set(f * (3 + 5 * d), 0, f * 4 * b); if (y < yy) c.rotation.set(0.05, d * 6, 0.05); });
-  card("amt", "a", (g) => { font(g, 112); txt(g, T.amount, 300, 100, 112 * Math.min(1, 560 / g.measureText(T.amount).width), "#fff7d6", INK, 0.14); }, { cw: 600, ch: 200, k: 2.2, su: 0.0026, anchor: "center", x: 0, y: 1.75 + 0.05 * Math.sin(lt * 3), z: 0.3, sx: eob(sm(0, 0.35, lt)) + 0.001, shadow: true });
-  look.flash = lt < 0.15 ? 0.6 * (1 - lt / 0.15) : 0; };
-// 17 — tem gente que vende coisa
-SC[17] = (lt, D) => { stageBase("#8d8f96"); cam(0, 1.0, 4.3, 0, 0.7, 0, 40); look.sat = 0.5; itemsRow(lt); OV.big = { s: eob(sm(0.1, 0.45, lt)), text: T.sellStuff, y: 0.3, col: "#c9ccd2" }; };
-// 18 — Wallace vendeu espera
-SC[18] = (lt, D) => { stageBase("#f2b33d"); cam(0, 1.2, 4.0, 0, 1.0, 0, 42); look.bloom = 0.7; OV.sparkle = lt;
-  card("clock18", "c" + Math.round(lt * 15), (g) => drawClock(g, lt * 3), { cw: 600, ch: 600, su: 0.0012, anchor: "center", x: -0.55, y: 1.1, z: 0, ry: 0 });
-  walRoom("w18", "g" + blink(lt), { expr: "grin", iq: 1, t: Math.round(lt * 15) / 15, blink: blink(lt) }, { x: 0.35, y: 0, z: 0.4, su: 0.0012 });
-  OV.strike = { text: T.sellStuff, k: sm(0, 0.3, lt) }; OV.big = { s: eob(sm(0.3, 0.6, lt)), text: T.sellWait, y: 0.3, col: "#fff3b0" }; };
-// 19 — agora são 476
-SC[19] = (lt, D) => { stageBase("#3a8fd8"); cam(0, 1.4, 4.6, 0, 1.0, 0, 42);
-  const f = sm(0.2, D * 0.5, lt); const x = lerp(-0.9, 0.45, f), y = lerp(0.9, 0.95, f) + Math.sin(f * Math.PI) * 1.0;
+// 12,13 — stories
+SC[12] = (lt, D) => { ph(); storyScreen(Math.round(sm(0.2, D, lt) * 30) / 30, 0); };
+SC[13] = (lt, D) => { ph(); storyScreen(1, Math.round(eob(sm(0.1, 0.5, lt)) * 20) / 20); if (lt < 0.2) look.flash = 0.15; };
+// 14 — cinco clientes
+SC[14] = (lt, D) => { ph(); dmScreen(Math.min(5, 1 + Math.floor(lt / (D * 0.17)))); };
+// 15 — Claude cortava, legendava, música
+SC[15] = (lt, D) => { ph(); const n = [["cortava", "cut"], ["legendava", "captioned"], ["música", "music"]].filter((w) => lt > wt(15, w, 0.3)).length; claudeScreen(3, n); };
+// 16 — cinco vídeos, 300
+SC[16] = (lt, D) => rain(lt, T.amount);
+// 17 — menos a IA
+SC[17] = (lt, D) => { stageBase("#8d8f96"); cam(0, 1.2, 4.2, 0, 1.0, 0, 42); look.sat = 0.6;
+  token("tk17", T.cur.trim(), 0, lerp(1.4, -0.6, sm(0.4, D, lt) ** 2), 0, 1); OV.big = { s: eob(sm(0.1, 0.4, lt)), text: T.minusAi, y: 0.3, col: "#ff6b5b" }; };
+// 18 — sobraram 180
+SC[18] = (lt, D) => { stageBase("#3a8fd8"); cam(0, 1.4, 4.6, 0, 1.0, 0, 42);
+  const f = sm(0.2, D * 0.6, lt); const x = lerp(-0.9, 0.45, f), y = lerp(0.9, 0.95, f) + Math.sin(f * Math.PI) * 1.0;
   card("token", "t", (g) => { g.fillStyle = GOLD; g.beginPath(); g.arc(150, 150, 130, 0, 7); g.fill(); g.lineWidth = 14; g.strokeStyle = INK; g.stroke(); font(g, 90); const s = "+" + T.cur.trim() + "180"; txt(g, s, 150, 150, 90 * Math.min(1, 230 / g.measureText(s).width), INK, null); },
     { cw: 300, ch: 300, k: 1.2, su: 0.0013, anchor: "center", x, y, z: 0.3, rz: -lt * 3 * (1 - f), shadow: true, op: f > 0.99 ? 0 : 1 });
   walRoom("walPix", "p" + (f > 0.99 ? 1 : 0), { expr: f > 0.99 ? "grin" : "smile", iq: 1, t: Math.round(lt * 15) / 15, armR: [0.3, 0.1, 0.35, -0.2, 0] }, { x: 0.6, y: 0, z: 0.2, su: 0.0012 }); };
-// 20,21 — torre vs pilha
+// 19 — agora são 476
+SC[19] = (lt, D) => { stageBase("#f2b33d"); cam(0, 1.2, 4.0, 0, 1.0, 0, 42); look.bloom = 0.7; OV.sparkle = lt;
+  wR("w19", lt, { expr: "grin", k: "g" }, { x: 0, z: 0.4, su: 0.0012 }); OV.big = { s: eob(sm(0.1, 0.4, lt)), text: T.money(476), y: 0.3, col: "#7cf0a0" }; };
+// 20 — faltam 2024 em 7 dias
 SC[20] = (lt, D) => { stageBase("#e9e1cf"); sets.tower.visible = sets.small.visible = true; sets.small.position.set(-0.9, 0, 0.6); sets.tower.position.set(0.8, 0, -0.6); sets.small.scale.set(1, 5, 1);
-  const up = sm(0.3, D, lt); cam(-0.3, lerp(0.8, 4.2, up), lerp(3.8, 7.5, up), 0, lerp(0.6, 3.5, up), 0, 42);
+  const up = sm(0.3, D * 0.6, lt); cam(-0.3, lerp(0.8, 4.2, up), lerp(3.8, 7.5, up), 0, lerp(0.6, 3.5, up), 0, 42);
   walRoom("walTow", "w" + blink(lt), { expr: "stern", iq: 1, t: Math.round(lt * 15) / 15, look: 1, blink: blink(lt) }, { x: -0.45, y: 0, z: 0.6, su: 0.00085 });
   OV.labels = [{ p: [-0.9, 1.1, 0.6], s: T.money(476), c: "#7cf0a0" }, { p: [0.8, 6.8, -0.6], s: T.goal, c: "#f2c14e" }];
-  OV.big = { s: eob(sm(0.4, 0.8, lt)), text: LANG === "en" ? `${T.left2} ${T.left}` : T.left2, pre: LANG === "en" ? "" : T.left, y: 0.33, col: "#ff6b5b" }; };
-SC[21] = (lt, D) => { stageBase("#e9e1cf"); sets.tower.visible = sets.small.visible = true; sets.small.position.set(-0.9, 0, 0.6); sets.tower.position.set(0.8, 0, -0.6); sets.small.scale.set(1, 5, 1);
-  cam(-0.3, 4.2, 7.5 + 0.4 * lt, 0, 3.5, 0, 42); OV.big = { s: eob(sm(0.0, 0.35, lt)), text: T.days, y: 0.36, col: "#fff" }; };
-// 22,23 — gancho do ep4: cachorros
-const DOGS = ["#c98f3c", "#f4f1ea", "#5a3b2a"];
-const dogs = (lt, n) => DOGS.slice(0, n).forEach((c, i) => card("dog" + i, "d" + i + Math.round(((lt * 1.8 + i * 0.3) % 1) * 8), drawDog(c, Math.round(((lt * 1.8 + i * 0.3) % 1) * 8) / 8), { cw: 600, ch: 600, su: 0.0009, x: lerp(1.6, 0.5, sm(0, 2, lt)) + i * 0.5, y: 0.15, z: 2.3 + (i % 2) * 0.15 }));
-SC[22] = (lt, D, t) => { extDay(0.25); cam(0.45, 1.4, 5.6, 0.45, 0.9, 2.0, 42); walExt("w22", t, { expr: "sly", facing: 1, look: 1 }, { x: 0.2, z: 2.1 }); dogs(lt, Math.min(3, Math.floor(lt / (D * 0.25)))); OV.end = sm(0.1, 0.5, lt); };
-SC[23] = (lt, D, t) => { extDay(0.25); cam(0.45, lerp(1.4, 2.2, lt / D), lerp(5.6, 6.6, lt / D), 0.45, 1.0, 2.0, 42); walExt("w22", t, { expr: "grin", facing: 1, look: 1 }, { x: 0.2, z: 2.1 }); dogs(lt + 2, 3);
-  OV.end = 1; OV.big = { s: eob(sm(0.0, 0.3, lt)), text: T.dogs, y: 0.5, col: "#f2c14e" }; look.fade = sm(D - 0.35, D, lt); };
+  const sw = lt > D * 0.6; OV.big = sw ? { s: eob(sm(D * 0.6, D * 0.6 + 0.3, lt)), text: T.days, y: 0.36, col: "#fff" }
+    : { s: eob(sm(0.3, 0.7, lt)), text: LANG === "en" ? `${T.left2} ${T.left}` : T.left2, pre: LANG === "en" ? "" : T.left, y: 0.33, col: "#ff6b5b" }; };
+// 21,22 — gancho do ep4: dropshipping
+SC[21] = (lt, D) => { phoneScene(0, 0, -0.005, 0.26); look.cardTint = [1, 1, 1]; shopScreen(); OV.end = sm(0.1, 0.5, lt); };
+SC[22] = (lt, D) => { stageBase("#2f62b4"); cam(0, 1.3, 4.4, 0, 1.1, 0, 42);
+  for (let i = 0; i < 5; i++) { const f = lt - i * 0.12; if (f < 0) continue; const y = Math.max(0.4 + (i % 2) * 0.5, 3.5 - 6 * f * f);
+    card("bx" + i, "b", drawBox, { cw: 600, ch: 600, su: 0.0008, anchor: "center", x: -0.9 + i * 0.45, y, z: -0.2 + (i % 2) * 0.3, rz: 0.2 * Math.sin(i * 2) }); }
+  wR("w22", lt, { expr: "sly", k: "s" }, { x: 0, z: 0.6, su: 0.0011 });
+  OV.end = 1; OV.big = { s: eob(sm(0.0, 0.3, lt)), text: T.drop, y: 0.3, col: "#f2c14e" }; look.fade = sm(D - 0.35, D, lt); };
 
 // ---------------- overlay 2D ----------------
 let OV = {};
 const show = (name) => { for (const k of ["room", "fridge", "mind", "ground", "pile", "stage", "ext"]) sets[k].visible = k === name; phone.visible = false; };
-const tGain = () => PH[19].start + (PH[19].end - PH[19].start) * 0.5;
+const tGain = () => PH[18].start + (PH[18].end - PH[18].start) * 0.6;
 const hudMoney = (t) => Math.round(296 + 180 * sm(tGain(), tGain() + 0.8, t));
 const ol = (s, x, y, size, fill = "#fff", sw = 0.18, align = "center", wgt = 900) => txt(g2d, s, x, y, size * S, fill, INK, sw, align, wgt);
 const fit = (s, size, maxW) => { font(g2d, size * S); return Math.min(size, size * maxW * S / g2d.measureText(s).width); };

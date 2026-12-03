@@ -1,115 +1,123 @@
 1
-00:00:00,000 --> 00:00:01,039
-Dia três.
+00:00:00,000 --> 00:00:01,531
+Ele não sabe editar vídeo.
 
 2
-00:00:01,350 --> 00:00:03,452
-Tem gente que paga pra não ficar em
+00:00:02,132 --> 00:00:04,588
+E ganhou cento e oitenta reais editando.
 
 3
-00:00:03,452 --> 00:00:04,408
-pé numa fila.
+00:00:05,010 --> 00:00:05,976
+Dia três.
 
 4
-00:00:04,797 --> 00:00:06,950
-E o Wallace tem tempo de sobra.
+00:00:06,337 --> 00:00:09,061
+O Wallace ia passear com cachorro
 
 5
-00:00:07,436 --> 00:00:09,670
-O QI de quatrocentos fez a conta:
+00:00:09,061 --> 00:00:09,804
+por dez reais.
 
 6
-00:00:09,976 --> 00:00:11,666
-esperar é um serviço.
+00:00:10,154 --> 00:00:11,745
+Aí viu um vídeo no TikTok:
 
 7
-00:00:12,160 --> 00:00:13,282
-Regra número três:
+00:00:12,046 --> 00:00:14,385
+um cara ganhando dinheiro editando
 
 8
-00:00:13,570 --> 00:00:15,065
-ninguém fura fila.
+00:00:14,385 --> 00:00:14,745
+com IA.
 
 9
-00:00:15,382 --> 00:00:17,303
-O cliente só assume o lugar que o
+00:00:15,064 --> 00:00:17,377
+O QI de quatrocentos fez a conta:
 
 10
-00:00:17,303 --> 00:00:18,103
-Wallace guardou.
+00:00:17,716 --> 00:00:19,107
+quem edita, ganha.
 
 11
-00:00:18,544 --> 00:00:20,183
-Ele postou no grupo do prédio:
+00:00:19,517 --> 00:00:22,206
+Então ele pagou uma IA pra editar
 
 12
-00:00:20,901 --> 00:00:22,649
-eu espero na fila por você.
+00:00:22,206 --> 00:00:22,826
+por ele:
 
 13
-00:00:22,971 --> 00:00:23,984
-Sessenta reais.
+00:00:23,191 --> 00:00:24,055
+o Claude.
 
 14
-00:00:24,384 --> 00:00:25,552
-Três vizinhos toparam.
+00:00:24,544 --> 00:00:25,652
+Regra número três:
 
 15
-00:00:25,944 --> 00:00:28,100
-De manhã, a fila do lançamento de
+00:00:25,863 --> 00:00:27,975
+o cliente paga pelo vídeo pronto,
 
 16
-00:00:28,100 --> 00:00:28,459
-tênis.
+00:00:27,975 --> 00:00:29,127
+não por quem editou.
 
 17
-00:00:28,772 --> 00:00:30,782
-À tarde, a fila do cartório.
+00:00:29,499 --> 00:00:31,033
+Ele anunciou nos stories:
 
 18
-00:00:31,219 --> 00:00:34,421
-À noite, a fila da bilheteria do show.
+00:00:31,340 --> 00:00:33,589
+edito seu vídeo por sessenta reais.
 
 19
-00:00:34,831 --> 00:00:36,089
-Três filas:
+00:00:33,946 --> 00:00:35,210
+Cinco clientes toparam.
 
 20
-00:00:36,403 --> 00:00:37,774
-cento e oitenta reais.
+00:00:35,613 --> 00:00:36,624
+O Claude cortava,
 
 21
-00:00:38,166 --> 00:00:39,403
-Tem gente que vende coisa.
+00:00:36,624 --> 00:00:38,477
+legendava e botava música.
 
 22
-00:00:39,743 --> 00:00:41,158
-O Wallace vendeu espera.
+00:00:39,006 --> 00:00:41,459
+Cinco vídeos, trezentos reais.
 
 23
-00:00:41,544 --> 00:00:43,884
-Agora são quatrocentos e setenta e
+00:00:41,928 --> 00:00:43,885
+Menos cento e vinte da IA.
 
 24
-00:00:43,884 --> 00:00:44,244
-seis reais.
+00:00:44,286 --> 00:00:45,744
+Sobraram cento e oitenta.
 
 25
-00:00:44,821 --> 00:00:47,110
-Faltam dois mil e vinte e quatro.
+00:00:46,270 --> 00:00:49,234
+Agora são quatrocentos e setenta e
 
 26
-00:00:47,625 --> 00:00:48,855
-E sete dias.
+00:00:49,234 --> 00:00:49,462
+seis.
 
 27
-00:00:49,299 --> 00:00:51,383
-Amanhã, Wallace vai trabalhar pra
+00:00:49,781 --> 00:00:52,187
+Faltam dois mil e vinte e quatro,
 
 28
-00:00:51,383 --> 00:00:52,520
-quem não sabe falar:
+00:00:52,187 --> 00:00:53,150
+em sete dias.
 
 29
-00:00:52,916 --> 00:00:53,740
-cachorros.
+00:00:53,473 --> 00:00:55,790
+Amanhã, Wallace vai vender um produto
+
+30
+00:00:55,790 --> 00:00:56,860
+que ele nunca viu:
+
+31
+00:00:57,194 --> 00:00:58,008
+dropshipping.

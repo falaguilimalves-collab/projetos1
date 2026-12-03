@@ -41,4 +41,10 @@
 ## vídeos
 - wallace_ep1 — Wallace QI 400, Dia 1 (Valores a Receber, R$ 63)
 - wallace_ep2 — Wallace QI 400, Dia 2 (lixo dos vizinhos → R$ 233; placar 63 → 51 → 296), versão ~60 s (22 frases)
-- wallace_ep3 — Wallace QI 400, Dia 3 (guardar lugar na fila → R$ 180; placar 296 → 476; faltam 2.024, 7 dias; gancho: cachorros), 24 frases. Voz PT take B (QI escrito "quê í"), EN take A ("I-Q"). Fix: cards reorientados para a câmera no fim do quadro (frame()).
+- wallace_ep3 — Wallace QI 400, Dia 3 (v2): ia passear com cachorro → vê TikTok de editor com IA → paga o Claude e vende edição (PT 5×R$60−R$120 / EN 5×$40−$20 = +180; placar 296 → 476; gancho ep4: dropshipping). 23 frases, ≤60 s. Voz PT take B acelerada 3,5% (QI="quê í", IA="í á", Claude="Clóud"), EN take A ("I-Q"). Versão v1 (filas) em roteiro/v1_fila.
+
+## REGRAS FIXAS DA SÉRIE (pedido do Guilherme)
+- Temas sempre de internet/online (IA, vendas online, conteúdo, dropshipping…), nada de trabalho manual de rua.
+- Máximo 60 s por vídeo (voz + respiro final).
+- Gancho forte nos primeiros 3 s (resultado/curiosidade + texto grande + flash/SFX); 5 primeiros segundos têm que prender.
+- Entregar MP4 comprimido (CRF 23, -tune animation, ~7–8 MB).
